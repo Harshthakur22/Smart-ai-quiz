@@ -1,21 +1,13 @@
 'use client'
 
 import { useState } from 'react'
-
 import { topics } from './constants/topics'
-
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-
 import AudioPlayer from './components/AudioPlayer'
-
 import { FiGithub } from 'react-icons/fi'
 
 const HomePage = () => {
-    // const [topicOptions, setTopicOptions] = useState(topics.python.beginner)
-
-    // const router = useRouter()
-
     const [language, setLanguage] = useState('javascript')
     const [difficulty, setDifficulty] = useState('Beginner')
     const [topic, setTopic] = useState('Random')
@@ -29,36 +21,33 @@ const HomePage = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault()
-
         console.log(language, difficulty, topic)
-
-        // router.push('/quiz')
     }
-
-    // bg-gradient-to-r from-amber-500 via-orange-600 to-yellow-500 bg-clip-text text-transparent
 
     return (
         <div className='min-h-screen grid place-items-center'>
-            <div className='border rounded border-white/0 '>
-                <h1 className='text-center text-5xl md:text-7xl font-bold bg-gradient-to-r from-emerald-500 via-pink-400 to-blue-500 bg-clip-text text-transparent q-animate-gradient'>
-                    AI Quiz Generator
+            <div className='border rounded border-white/0 flex flex-col items-center mt-8'>
+                <h1 className='text-center text-5xl md:text-7xl font-bold bg-gradient-to-r from-emerald-500 via-pink-400 to-blue-500 bg-clip-text text-transparent q-animate-gradient pb-2'>
+                    Tech Prep AI
                 </h1>
+                
+                <p className='text-center text-white/70 max-w-lg mt-4 px-4 text-sm md:text-base'>
+                    Generate dynamic coding, SQL, and logical reasoning puzzles for technical assessments and campus hiring prep.
+                </p>
 
-                {/* <form onSubmit={handleSubmit} className='mt-8 grid grid-cols-[2fr_3fr]'> */}
                 <form
                     onSubmit={handleSubmit}
-                    className='mt-14 flex flex-col gap-4 w-[80%] mx-auto'
+                    className='mt-10 flex flex-col gap-4 w-[90%] md:w-[80%] mx-auto'
                 >
-                    {/* <div className='flex flex-col gap-6'> */}
                     <div className='grid grid-cols-2 gap-x-8 gap-y-6'>
 
                         {/* LANGUAGE */}
                         <div className='flex flex-col'>
                             <label
                                 htmlFor='language'
-                                className='uppercase text-xs'
+                                className='uppercase text-xs text-white/80'
                             >
-                                Language
+                                Domain
                             </label>
                             <select
                                 value={language}
@@ -77,7 +66,7 @@ const HomePage = () => {
                         <div className='flex flex-col'>
                             <label
                                 htmlFor='topic'
-                                className='uppercase text-xs'
+                                className='uppercase text-xs text-white/80'
                             >
                                 Topic
                             </label>
@@ -87,7 +76,7 @@ const HomePage = () => {
                                 name='topic'
                                 className='quiz-select'
                             >
-                                {topics[language].map((option, index) => (
+                                {topics[language]?.map((option, index) => (
                                     <option
                                         value={option}
                                         key={index}
@@ -102,7 +91,7 @@ const HomePage = () => {
                         <div className='flex flex-col'>
                             <label
                                 htmlFor='difficult'
-                                className='uppercase text-xs'
+                                className='uppercase text-xs text-white/80'
                             >
                                 Difficulty
                             </label>
@@ -124,7 +113,7 @@ const HomePage = () => {
                         <div className='flex flex-col'>
                             <label
                                 htmlFor='numQuestions'
-                                className='uppercase text-xs'
+                                className='uppercase text-xs text-white/80'
                             >
                                 # of Questions
                             </label>
@@ -157,7 +146,7 @@ const HomePage = () => {
                                 },
                             }}
                         >
-                            Generate Quiz
+                            Generate Assessment
                         </Link>
                     </div>
                 </form>
@@ -165,10 +154,10 @@ const HomePage = () => {
 
             <a
                 className='fixed bottom-0 flex items-center gap-2 pb-2 font-mono text-sm text-white/70 transition hover:text-emerald-300 sm:m-0'
-                href='https://github.com/quentin-mckay/ai-quiz-generator'
+                href='https://github.com/harshthakur22/Smart-ai-quiz'
                 target='_blank'
+                rel='noreferrer'
             >
-                {/* <FiGithub size={16} className='translate-y-[0px]' /> */}
                 <FiGithub size={16} />
                 Built with Next.js / Tailwind / OpenAI
             </a>
